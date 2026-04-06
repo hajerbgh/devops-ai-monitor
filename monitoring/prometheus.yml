@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s # scrape toutes les 15 secondes
+  evaluation_interval: 15s # évalue les alertes toutes les 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+rule_files:
+  - "alerting.yml"
+
+scrape_configs:
+  - job_name: "ai-api"
+    static_configs:
+      - targets: ["api:8000"] # nom du service docker-compose
